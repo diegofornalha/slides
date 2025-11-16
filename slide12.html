@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estrutura Detalhada do GDD: Design de Níveis</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      background-color: #0d1117;
+      font-family: 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+      color: #E0E0E0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide-container {
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      padding: 30px 40px;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 25%),
+                  linear-gradient(225deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 25%),
+                  #101828;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .main-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-align: left;
+      margin: 0 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 167, 38, 0.3);
+      animation: slideInDown 0.8s ease-out;
+    }
+    
+    .main-title span {
+      font-weight: 400;
+      color: #9e9e9e;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      height: calc(100% - 70px);
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    .card {
+      background-color: rgba(29, 43, 65, 0.6);
+      border-radius: 12px;
+      padding: 18px 24px;
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(5px);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #FFA726;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 167, 38, 0.2);
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .card li {
+      font-size: 15px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+    }
+    
+    .card li:last-child {
+        margin-bottom: 0;
+    }
+
+    .card li span.icon {
+      font-size: 18px;
+      margin-right: 12px;
+      width: 24px;
+      text-align: center;
+    }
+
+    #level-types .types-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      text-align: center;
+    }
+
+    .type-box {
+      background-color: rgba(13, 17, 23, 0.5);
+      border-radius: 8px;
+      padding: 12px 8px;
+      border: 1px solid rgba(100, 116, 139, 0.2);
+    }
+
+    .type-box .icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .type-box .type-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: #B0C4DE;
+    }
+
+    .type-box .type-desc {
+      font-size: 12px;
+      color: #8B949E;
+      margin-top: 4px;
+    }
+
+    #gow-case-study {
+      flex-grow: 1;
+    }
+
+    #gow-case-study h2 {
+      font-size: 22px;
+      color: #82aaff;
+      border-bottom-color: rgba(130, 170, 255, 0.2);
+    }
+
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      height: calc(100% - 50px);
+    }
+
+    .case-study-column h3 {
+      font-size: 17px;
+      font-weight: 500;
+      color: #c5e1a5;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+    }
+    
+    .case-study-column h3 span.icon {
+      font-size: 20px;
+      margin-right: 8px;
+    }
+
+    .case-study-column ul {
+      padding-left: 5px;
+    }
+
+    .case-study-column li {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+      color: #B0C4DE;
+      position: relative;
+      padding-left: 15px;
+    }
+    
+    .case-study-column li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #FFA726;
+      font-size: 14px;
+    }
+    
+    .case-study-column li strong {
+      font-weight: 500;
+      color: #E0E0E0;
+    }
+
+    @keyframes slideInDown { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes slideInLeft { from { transform: translateX(-30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes slideInRight { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <h1 class="main-title">Estrutura Detalhada do GDD: <span>Design de Níveis (Level Design)</span></h1>
+    <div class="content-grid">
+      <div class="left-column">
+        <div class="card" id="core-elements">
+          <h2>Elementos Centrais</h2>
+          <ul>
+            <li><span class="icon">🗺️</span>Layout Espacial - Design de Terreno e Planejamento de Rotas</li>
+            <li><span class="icon">⚖️</span>Equilíbrio de Dificuldade - Progressão de Desafios e Controle de Ritmo</li>
+            <li><span class="icon">🎯</span>Direcionamento de Objetivos - Configuração de Missões e Recompensas de Exploração</li>
+          </ul>
+        </div>
+        <div class="card" id="level-types">
+          <h2>Tipos de Níveis</h2>
+          <div class="types-container">
+            <div class="type-box">
+              <span class="icon">🏺</span>
+              <div class="type-name">Exploração</div>
+              <div class="type-desc">Descoberta e Coleta<br>Progressão Lenta</div>
+            </div>
+            <div class="type-box">
+              <span class="icon">⚔️</span>
+              <div class="type-name">Combate</div>
+              <div class="type-desc">Operação Tensa<br>Estratégia Intensa</div>
+            </div>
+            <div class="type-box">
+              <span class="icon">🧩</span>
+              <div class="type-name">Quebra-cabeça</div>
+              <div class="type-desc">Pensamento Inovador<br>Alta Satisfação</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="design-principles">
+          <h2>Princípios de Design</h2>
+          <ul>
+            <li><span class="icon">🎯</span>Direcionamento Claro - Jogadores sempre sabem a direção dos objetivos</li>
+            <li><span class="icon">🔄</span>Experiência Diversa - Evitar designs monótonos e repetitivos</li>
+            <li><span class="icon">📈</span>Progressão de Habilidades - Ensinar gradualmente novos mecanismos de jogo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="right-column">
+        <div class="card" id="gow-case-study">
+          <h2>Essência do Design de Níveis de God of War 4</h2>
+          <div class="case-study-grid">
+            <div class="case-study-column">
+              <h3><span class="icon">🌊</span>Sistema de Hub do Lago dos Nove Reinos</h3>
+              <ul>
+                <li><strong>Estrutura Centro-Radial</strong> - Lago conecta entradas aos mundos</li>
+                <li><strong>Abertura Progressiva</strong> - Novas áreas desbloqueadas com a narrativa</li>
+                <li><strong>Mecanismo de Re-visita</strong> - Novas habilidades desbloqueiam conteúdo oculto</li>
+                <li><strong>Integração Narrativa</strong> - Cada área tem uma história única</li>
+              </ul>
+            </div>
+            <div class="case-study-column">
+              <h3><span class="icon">🏔️</span>Design Vertical de Níveis</h3>
+              <ul>
+                <li><strong>Sistema de Escalada</strong> - Exploração vertical de múltiplas camadas</li>
+                <li><strong>Uso de Perspectiva</strong> - Utiliza a sensação espacial da câmera sobre o ombro</li>
+                <li><strong>Quebra-cabeças Ambientais</strong> - Mecanismo de lançamento do Machado do Leviatã</li>
+                <li><strong>Cenários Espectaculares</strong> - Cenários grandiosos da mitologia nórdica</li>
+              </ul>
+            </div>
+            <div class="case-study-column">
+              <h3><span class="icon">🎭</span>Fusão de Narrativa e Níveis</h3>
+              <ul>
+                <li><strong>Nós Emocionais</strong> - Locais especiais onde a narrativa crucial acontece</li>
+                <li><strong>Narrativa Ambiental</strong> - Histórias contadas através de detalhes dos cenários</li>
+                <li><strong>Plano Sequência</strong> - Transição perfeita entre níveis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

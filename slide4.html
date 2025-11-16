@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Definição e Importância do GDD</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+    
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      background-color: #0A192F;
+      font-family: 'Noto Sans SC', 'Helvetica Neue', 'Hiragino Sans GB', 'WenQuanYi Micro Hei', 'Microsoft Yahei', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      padding: 50px 60px;
+      background: radial-gradient(circle at 50% 50%, #172a45, #0a192f);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #a8b2d1;
+      opacity: 0;
+      animation: fadeInSlide 1s forwards;
+    }
+
+    @keyframes fadeInSlide {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .main-title {
+      font-size: 44px;
+      font-weight: 700;
+      color: #FFC300;
+      margin: 0 0 40px 0;
+      text-shadow: 0 0 10px rgba(255, 195, 0, 0.5);
+      animation: fadeInDown 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 40px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .card {
+      background-color: rgba(17, 34, 64, 0.7);
+      border: 1px solid #1d3b61;
+      border-radius: 8px;
+      padding: 25px 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      border-top: 4px solid #FFC300;
+      animation: fadeInUp 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .column-right .card:nth-child(1) { animation-delay: 0.3s; }
+    .column-right .card:nth-child(2) { animation-delay: 0.5s; }
+
+
+    @keyframes fadeInDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ccd6f6;
+      margin: 0 0 15px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1d3b61;
+    }
+
+    .card p, .card ul {
+      margin: 0;
+      padding: 0;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .card ul {
+      list-style: none;
+    }
+
+    .card li {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .icon {
+      margin-right: 12px;
+      font-size: 20px;
+      line-height: 1.6;
+      flex-shrink: 0;
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 12px;
+      margin-top: 5px;
+      fill: #FFC300;
+      flex-shrink: 0;
+    }
+    
+    .case-study {
+      background-color: rgba(255, 195, 0, 0.08);
+      border: 1px solid rgba(255, 195, 0, 0.3);
+      border-left: 5px solid #FFC300;
+      border-top: none;
+      padding-left: 25px;
+    }
+    
+    .case-study .card-title {
+      color: #FFC300;
+      border-bottom: 1px solid rgba(255, 195, 0, 0.2);
+    }
+    
+    .case-study p {
+        color: #e0e0e0;
+    }
+
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <h1 class="main-title">Definição e Importância do GDD</h1>
+    <div class="content-grid">
+      <div class="column column-left">
+        <div class="card">
+          <h2 class="card-title">Definição do GDD</h2>
+          <p>O Documento de Design de Jogos é o documento central no processo de desenvolvimento de jogos. Ele descreve de forma abrangente e detalhada a visão de design, jogabilidade principal, conteúdo, funcionalidades e estrutura geral de um jogo. Como uma planta arquitetônica, fornece um quadro de orientação claro e unificado para toda a equipe de desenvolvimento.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Propósito Principal</h2>
+          <ul>
+            <li><span class="icon">🎯</span><strong>Unificar a Visão</strong> - Garantir que todos os membros da equipe tenham uma compreensão comum do jogo</li>
+            <li><span class="icon">🛠️</span><strong>Orientar o Desenvolvimento</strong> - Fornecer orientação de trabalho específica e especificações para cada departamento</li>
+            <li><span class="icon">📊</span><strong>Gestão de Projeto</strong> - Ajudar a planejar ciclos de desenvolvimento, alocar recursos e estimar orçamentos</li>
+            <li><span class="icon">💬</span><strong>Ferramenta de Comunicação</strong> - Material central para comunicação com parceiros externos como editores e investidores</li>
+            <li><span class="icon">📚</span><strong>Transmissão de Conhecimento</strong> - Registrar linhas de pensamento e processos de tomada de decisão</li>
+          </ul>
+        </div>
+      </div>
+      <div class="column column-right">
+        <div class="card">
+          <h2 class="card-title">Importância Refletida</h2>
+          <ul>
+            <li>
+              <svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path></svg>
+              <span><strong>Reduzir Riscos</strong> - Descobrir problemas potenciais no início do desenvolvimento</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path></svg>
+              <span><strong>Melhorar Eficiência</strong> - Reduzir custos de comunicação e retrabalho</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path></svg>
+              <span><strong>Garantir Qualidade</strong> - Garantir coordenação consistente entre todas as partes do produto</span>
+            </li>
+            <li>
+              <svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"></path></svg>
+              <span><strong>Motivar a Equipe</strong> - Inspirar criatividade e entusiasmo no trabalho</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card case-study">
+          <h2 class="card-title">Revelação do Caso God of War 4</h2>
+          <p>O Diretor Criativo Cory Barlog esclareceu através do GDD a mudança central de filosofia de "ira e vingança" para "jornada do pai e filho". Este polo norte de design orientou todas as decisões subsequentes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

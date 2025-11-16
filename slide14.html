@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estrutura Detalhada do GDD: Design de Áudio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Poppins:wght@400;500;700&display=swap');
+
+    :root {
+      --bg-color: #1a1423;
+      --primary-color: #ffc43d;
+      --secondary-color: #e58a00;
+      --text-color: #f0e6d2;
+      --card-bg: rgba(45, 35, 66, 0.4);
+      --highlight-color: #ff8c42;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #000;
+      font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255, 196, 61, 0.3);
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(to right, 
+        var(--primary-color) 2px, transparent 2px) 0 0 / 15px 100%,
+        linear-gradient(to right, 
+        var(--secondary-color) 1px, transparent 1px) 5px 0 / 15px 100%;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 100'%3E%3Cpath d='M0 50 Q 80 10, 160 50 T 320 50 Q 400 90, 480 50 T 640 50 Q 720 10, 800 50 T 960 50 Q 1040 90, 1120 50 T 1280 50' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E");
+      mask-repeat: no-repeat;
+      mask-position: bottom;
+      mask-size: 100%;
+      animation: wave-flow 15s linear infinite;
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    @keyframes wave-flow {
+      from { transform: translateX(0%); }
+      to { transform: translateX(-100px); }
+    }
+
+    .header {
+      padding: 30px 50px 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 196, 61, 0.2);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      color: var(--primary-color);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+    
+    .header h1 span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 24px;
+      color: var(--text-color);
+      opacity: 0.8;
+      margin-left: 10px;
+    }
+
+    .main-content {
+      display: flex;
+      flex-grow: 1;
+      padding: 20px 50px;
+      gap: 20px;
+    }
+
+    .left-panel {
+      width: 25%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .right-panel {
+      width: 75%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dimension-card, .principle-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 15px;
+      border-left: 4px solid var(--secondary-color);
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .dimension-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      border-left-color: var(--primary-color);
+    }
+    
+    .dimension-card:nth-child(2) { animation-delay: 0.1s; }
+    .dimension-card:nth-child(3) { animation-delay: 0.2s; }
+
+
+    .dimension-card h3 {
+      font-size: 18px;
+      color: var(--primary-color);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .dimension-card ul {
+      margin: 0;
+      padding-left: 20px;
+      list-style-type: '– ';
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+    
+    .icon {
+        width: 24px;
+        height: 24px;
+        fill: var(--secondary-color);
+    }
+
+    .case-study-title {
+        text-align: center;
+        margin-bottom: 15px;
+        animation: fadeIn 1s ease-out 0.3s backwards;
+    }
+    
+    .case-study-title h2 {
+        font-size: 22px;
+        color: var(--text-color);
+        margin:0;
+        display: inline-block;
+        border-bottom: 2px solid var(--highlight-color);
+        padding-bottom: 5px;
+    }
+    .case-study-title p {
+        font-size: 14px;
+        margin: 5px 0 0 0;
+        opacity: 0.7;
+    }
+
+    .case-study-grid {
+      flex-grow: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 15px;
+      animation: zoomIn 1s ease-out 0.4s backwards;
+    }
+
+    .case-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 15px;
+      border-top: 3px solid var(--highlight-color);
+      transition: background-color 0.3s ease;
+    }
+    .case-card:hover {
+      background: rgba(69, 54, 102, 0.6);
+    }
+
+    .case-card h4 {
+      font-size: 17px;
+      color: var(--primary-color);
+      margin: 0 0 10px 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    }
+    
+    .case-card h4 svg {
+        margin-right: 8px;
+        width: 20px;
+        height: 20px;
+        fill: var(--primary-color);
+    }
+
+    .case-card ul {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .case-card ul li {
+      margin-bottom: 4px;
+      opacity: 0.85;
+      padding-left: 5px;
+    }
+    
+    .case-card ul li::marker {
+      content: '•';
+      color: var(--highlight-color);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 50px 25px;
+      gap: 20px;
+      z-index: 2;
+    }
+
+    .principle-card {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-left: none;
+      border-top: 3px solid var(--secondary-color);
+      animation: fadeInUp 0.8s ease-out 0.6s backwards;
+    }
+    .principle-card:nth-child(2) { animation-delay: 0.7s; }
+    .principle-card:nth-child(3) { animation-delay: 0.8s; }
+    .principle-card:nth-child(4) { animation-delay: 0.9s; }
+
+    .principle-card:hover {
+      transform: translateY(-5px);
+      border-top-color: var(--primary-color);
+    }
+
+    .principle-card h5 {
+      font-size: 15px;
+      margin: 0;
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+    
+    .principle-card p {
+        margin: 5px 0 0 0;
+        font-size: 13px;
+        opacity: 0.8;
+    }
+
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="header">
+      <h1>Estrutura Detalhada do GDD: Design de Áudio <span>Audio Design</span></h1>
+    </header>
+
+    <div class="main-content">
+      <div class="left-panel">
+        <div class="dimension-card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55c-2.21 0-4 1.79-4 4s1.79 4 4 4s4-1.79 4-4V7h4V3h-6Z"/></svg>
+            音乐系统
+          </h3>
+          <ul>
+            <li>Definição do Estilo de Música de Fundo</li>
+            <li>Mecanismo de Ativação de Música Dinâmica</li>
+            <li>Design de Música Tema Emocional</li>
+            <li>Transição de Música Entre Cenas</li>
+          </ul>
+        </div>
+        <div class="dimension-card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            音效设计
+          </h3>
+          <ul>
+            <li>Criação de Efeitos Sonoros Ambientais</li>
+            <li>Efeitos Sonoros de Feedback de Ações</li>
+            <li>Efeitos Sonoros de Interação UI</li>
+            <li>Efeitos Sonoros de Eventos Especiais</li>
+          </ul>
+        </div>
+        <div class="dimension-card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1.2-9.1c0-.66.54-1.2 1.2-1.2s1.2.54 1.2 1.2l-.01 6.2c0 .66-.53 1.2-1.19 1.2s-1.2-.54-1.2-1.2V4.9zm6.5 6.1c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg>
+            配音系统
+          </h3>
+          <ul>
+            <li>Características Vocais dos Personagens</li>
+            <li>Design do Sistema de Diálogo</li>
+            <li>Métodos de Expressão Emocional</li>
+            <li>Estratégia de Áudio de Localização</li>
+          </ul>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="case-study-title">
+            <h2>Exemplo de Design de Áudio de God of War 4</h2>
+            <p>God of War (2018) Showcase de Design de Áudio</p>
+        </div>
+        <div class="case-study-grid">
+          <div class="case-card">
+            <h4><svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5c0 1.38-1.12 2.5-2.5 2.5S10 13.88 10 12.5s1.12-2.5 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>Arte da Trilha Sonora de Bear McCreary</h4>
+            <ul>
+              <li><b>Melodia Tema</b> - Coro masculino grave estabelece tom solene</li>
+              <li><b>Mudança Emocional</b> - Troca dinâmica entre combate intenso e ternura paternal</li>
+              <li><b>Fusão Cultural</b> - Instrumentos tradicionais nórdicos combinados com orquestra moderna</li>
+              <li><b>Apoio Narrativo</b> - Música impulsiona momentos emocionais e desenvolvimento da trama</li>
+            </ul>
+          </div>
+          <div class="case-card">
+            <h4><svg viewBox="0 0 24 24"><path d="M16.24 7.76A5.974 5.974 0 0 0 12 6a5.974 5.974 0 0 0-4.24 1.76L12 12l4.24-4.24zM19.07 4.93A9.959 9.959 0 0 0 12 2C8.14 2 4.69 3.66 2.93 6.34L12 15.41l9.07-9.07c-1.25-1.25-2.83-2.07-4.51-2.41zM12 20c-1.5 0-2.88-.49-4.07-1.34l4.07-4.07l4.07 4.07A7.223 7.223 0 0 1 12 20z"/></svg>Design de Efeitos Sonoros de Combate Icônico</h4>
+            <ul>
+              <li><b>Machado do Leviatã</b> - Sons únicos de lançamento e recall</li>
+              <li><b>Feedback de Impacto</b> - Peso e sensação de satisfação em cada ataque</li>
+              <li><b>Interação Ambiental</b> - Diferenças de impacto do machado com diferentes materiais</li>
+              <li><b>Áudio Espacial</b> - Som estéreo 3D cria imersão de combate</li>
+            </ul>
+          </div>
+          <div class="case-card">
+            <h4><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4V4zm2 4v6h12V8H6zm0 2h12v2H6v-2z" opacity=".3"/><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM6 10h12v2H6z"/></svg>Profundidade Emocional das Vozes dos Personagens</h4>
+            <ul>
+              <li><b>Kratos</b> - A imponência grave de Christopher Judge</li>
+              <li><b>Atreus</b> - Voz verdadeira de adolescente de Sunny Suljic</li>
+              <li><b>Dinâmica Relacional</b> - Mudanças vocais mostram crescimento dos personagens</li>
+              <li><b>Características Dialetais</strong> - Sotaque nórdico aumenta imersão cultural</li>
+            </ul>
+          </div>
+          <div class="case-card">
+            <h4><svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 13c-1.1 0-2-.9-2-2s.9-2 2-2s2 .9 2 2s-.9 2-2 2z" opacity=".3"/><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm4 11c0 1.1-.9 2-2 2s-2-.9-2-2s.9-2 2-2s2 .9 2 2z"/></svg>Experiência Imersiva de Áudio Ambiental</h4>
+            <ul>
+              <li><b>Sons Naturais</b> - Reprodução realística de florestas, rios e vento das montanhas</li>
+              <li><b>Elementos Míticos</b> - Sons sobrenaturais criam atmosfera misteriosa</li>
+              <li><b>Percepção Espacial</b> - Áudio alerta jogadores sobre mudanças ambientais</li>
+              <li><b>Plano Sequência</b> - Transição de áudio perfeita apoia experiência contínua</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="principle-card">
+        <h5>🎯 Impulso Emocional</h5>
+        <p>Áudio serve à expressão emocional da narrativa</p>
+      </div>
+      <div class="principle-card">
+        <h5>🔊 Camadas Claras</h5>
+        <p>Equilíbrio entre efeitos sonoros, música e diálogo</p>
+      </div>
+      <div class="principle-card">
+        <h5>🎮 Funcionalidade</h5>
+        <p>Áudio fornece informações e feedback do jogo</p>
+      </div>
+      <div class="principle-card">
+        <h5>🌟 Padrão de Qualidade</h5>
+        <p>Gravação profissional e pós-produção</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

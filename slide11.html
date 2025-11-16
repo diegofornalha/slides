@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhamento da Estrutura do GDD: Design de Personagens</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap');
+
+    :root {
+      --kratos-red: #9a2a2a;
+      --atreus-blue: #3a7a9a;
+      --freya-gold: #b4864c;
+      --mimir-purple: #6a4c9a;
+      --baldour-ice: #8cb4b8;
+      --text-light: #f0f0f0;
+      --text-dark: #1a1a1a;
+      --bg-dark-transparent: rgba(18, 18, 22, 0.88);
+      --card-bg: rgba(30, 32, 38, 0.85);
+      --border-color: rgba(180, 134, 76, 0.3);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      font-family: 'Montserrat', 'Noto Sans SC', sans-serif;
+      background-color: #121216;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url('./images/kratos_concept_art.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      padding: 40px;
+      background: var(--bg-dark-transparent);
+      backdrop-filter: blur(8px);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .header {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 15px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--freya-gold);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 8px rgba(180, 134, 76, 0.5);
+    }
+
+    .main-content {
+      flex-grow: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto 1fr auto;
+      gap: 20px;
+      height: 100%;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 15px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      animation: slideUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+    }
+
+    .card h3 span.icon {
+      font-size: 24px;
+      margin-right: 10px;
+    }
+
+    .card ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      flex-grow: 1;
+    }
+
+    .card ul li {
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .card ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 16px;
+    }
+
+    .dimension-card { animation-delay: 0.2s; }
+    .dimension-card:nth-child(2) { animation-delay: 0.3s; }
+    .dimension-card:nth-child(3) { animation-delay: 0.4s; }
+
+    .dimension-card h3 { color: var(--text-light); }
+    .dimension-card:nth-child(1) ul li::before { color: var(--kratos-red); }
+    .dimension-card:nth-child(2) ul li::before { color: var(--atreus-blue); }
+    .dimension-card:nth-child(3) ul li::before { color: var(--freya-gold); }
+
+    .section-title {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      margin: 5px 0 -5px 0;
+      color: var(--text-light);
+      animation: fadeIn 0.8s ease-in-out 0.5s forwards;
+      opacity: 0;
+    }
+
+    .character-card {
+      grid-row: 2;
+      animation-delay: 0.6s;
+    }
+    .character-card:nth-child(5) { animation-delay: 0.7s; }
+    .character-card:nth-child(6) { animation-delay: 0.8s; }
+
+    .character-card.kratos h3 { color: var(--kratos-red); }
+    .character-card.kratos ul li::before { color: var(--kratos-red); }
+    .character-card.kratos { border-left: 5px solid var(--kratos-red); }
+
+    .character-card.atreus h3 { color: var(--atreus-blue); }
+    .character-card.atreus ul li::before { color: var(--atreus-blue); }
+    .character-card.atreus { border-left: 5px solid var(--atreus-blue); }
+
+    .character-card.supporting h3 { color: var(--freya-gold); }
+    .character-card.supporting ul li { padding-left: 0; }
+    .character-card.supporting ul li::before { content: ''; }
+    .character-card.supporting ul li strong {
+      display: block;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .character-card.supporting ul li:first-child strong { margin-top: 0; }
+    .character-card.supporting strong.freya { color: var(--freya-gold); }
+    .character-card.supporting strong.mimir { color: var(--mimir-purple); }
+    .character-card.supporting strong.baldur { color: var(--baldour-ice); }
+
+    .highlight-card {
+      grid-row: 3;
+      padding: 20px;
+      animation-delay: 1s;
+    }
+
+    .highlight-card ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+    }
+    
+    .highlight-card.innovations {
+        grid-column: 1 / 3;
+    }
+    .highlight-card.principles {
+        grid-column: 3 / 4;
+    }
+
+    .highlight-card h3 {
+      font-size: 22px;
+      color: var(--freya-gold);
+    }
+
+    .highlight-card ul li {
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      padding-left: 0;
+    }
+    
+    .highlight-card ul li::before {
+        content: attr(data-icon);
+        position: static;
+        margin-right: 10px;
+        font-size: 20px;
+        color: var(--freya-gold);
+    }
+    
+    .highlight-card.principles ul {
+        grid-template-columns: 1fr;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="header">
+      <h1>Detalhamento da Estrutura do GDD: Design de Personagens</h1>
+    </header>
+    <div class="main-content">
+      <!-- Key Dimensions -->
+      <div class="card dimension-card">
+        <h3><span class="icon">🎭</span>Conceito de Personagem</h3>
+        <ul>
+          <li>Definição da história de fundo</li>
+          <li>Definição de traços de personalidade</li>
+          <li>Motivação e objetivos</li>
+          <li>Design de conflito interno</li>
+        </ul>
+      </div>
+      <div class="card dimension-card">
+        <h3><span class="icon">🎨</span>Design Visual</h3>
+        <ul>
+          <li>Estilo de aparência e formato</li>
+          <li>Design de roupas e adereços</li>
+          <li>Esquema de combinação de cores</li>
+          <li>Elementos distintivos</li>
+        </ul>
+      </div>
+      <div class="card dimension-card">
+        <h3><span class="icon">⚡</span>Mecânicas de Habilidade</h3>
+        <ul>
+          <li>Design do sistema de habilidades</li>
+          <li>Planejamento do caminho de crescimento</li>
+          <li>Configuração de habilidades especiais</li>
+          <li>Equilíbrio de limitações</li>
+        </ul>
+      </div>
+
+      <h2 class="section-title">Exemplares de Design de Personagens em God of War 4</h2>
+      
+      <!-- Character Cards -->
+      <div class="card character-card kratos">
+        <h3><span class="icon">👤</span>Reinventação de Kratos</h3>
+        <ul>
+          <li><strong>Evolução Visual</strong> - De guerreiro grego a errante nórdico</li>
+          <li><strong>Mudança de Personalidade</strong> - De deus iracundo a pai autocontrolado</li>
+          <li><strong>Ajustes de Habilidade</strong> - De dual-blades ao Machado Leviatã</li>
+          <li><strong>Luta Interior</strong> - Sombras do passado e responsabilidade paternal</li>
+        </ul>
+      </div>
+      <div class="card character-card atreus">
+        <h3><span class="icon">👦</span>Crescimento de Atreus</h3>
+        <ul>
+          <li><strong>Evolução da Apariência</strong> - De criança inocente a jovem herói</li>
+          <li><strong>Desbloqueio de Habilidades</strong> - Precisão com arco e despertar da magia</li>
+          <li><strong>Arco de Personalidade</strong> - Tímido→corajoso→arrogante→maduro</li>
+          <li><strong>Cognição de Identidade</strong> - De humano para semi-deus</li>
+        </ul>
+      </div>
+      <div class="card character-card supporting">
+        <h3><span class="icon">👥</span>Moldagem Profunda de Personagens Secundários</h3>
+        <ul>
+          <li><strong class="freya">Freya</strong> - Aliada complexa, amor maternal e sede de vingança coexistem</li>
+          <li><strong class="mimir">Mimir</strong> - Perfeita combinação de sabedoria e humor</li>
+          <li><strong class="baldur">Baldur</strong> - Vilão trágico, loucura impulsionada pela dor</li>
+        </ul>
+      </div>
+
+      <!-- Highlights -->
+      <div class="card highlight-card innovations">
+        <h3>Pontos de Inovação em Design</h3>
+        <ul>
+          <li data-icon="🔄"><strong>Dirigido por Relacionamentos:</strong> Todos os personagens são desenvolvidos em torno do tema pai-filho</li>
+          <li data-icon="🎭"><strong>Multicamadas e Complexo:</strong> Evita dicotomias simplistas de bem e mal</li>
+          <li data-icon="💫"><strong>Crescimento Visual:</strong> Desenvolvimento do personagem é demonstrado intuitivamente no jogo</li>
+          <li data-icon="🎵"><strong>Moldagem por Voz:</strong> Reforça a personalidade do personagem através de dublagem</li>
+        </ul>
+      </div>
+      <div class="card highlight-card principles">
+        <h3>Princípios de Design de Personagens</h3>
+        <ul>
+          <li data-icon="✨"><strong>Credibilidade:</strong> As ações dos personagens estão de acordo com sua história de fundo</li>
+          <li data-icon="🎯"><strong>Funcionalidade:</strong> Cada personagem tem uma função narrativa clara</li>
+          <li data-icon="🔗"><strong>Interconexão:</strong> A química entre personagens impulsiona a trama</li>
+          <li data-icon="📈"><strong>Desenvolvibilidade:</strong> Deixa espaço para o crescimento dos personagens</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

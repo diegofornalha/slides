@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Valores Centrais do GDD</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #030814;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      padding: 40px 60px;
+      background-image: 
+        linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.95)),
+        /* Replace with your image path: url('./images/norse_environment.jpg') */
+        url('https://images.unsplash.com/photo-1586786576562-10924391783e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8bm9yc2Usd2FycmlvcixmYW50YXN5fHx8fHx8MTcxNzE1NzM1Ng&ixlib=rb-4.0.3&q=80&w=1080');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #E0E0E0;
+    }
+
+    .slide-header h1 {
+      font-size: 44px;
+      font-weight: 700;
+      color: #FFC300;
+      text-align: left;
+      margin: 0 0 30px 0;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 4fr 5fr;
+      gap: 50px;
+      flex-grow: 1;
+      height: calc(100% - 200px); /* Adjust height to leave space for header and footer */
+    }
+
+    /* Left Column: Core Values */
+    .core-values {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 20px;
+      align-items: center;
+      justify-items: center;
+      animation: fadeInLeft 1s ease-out;
+    }
+    
+    .value-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .value-item:hover {
+        transform: translateY(-5px);
+        filter: brightness(1.2);
+    }
+    
+    .value-icon-wrapper {
+      width: 100px;
+      height: 115.47px;
+      background-color: rgba(20, 48, 85, 0.7);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #3A506B;
+    }
+
+    .value-icon-wrapper svg {
+      width: 40px;
+      height: 40px;
+      fill: #FFC300;
+    }
+
+    .value-item p {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+    
+    .value-item:nth-child(5) {
+      grid-column: 1 / span 2;
+    }
+
+
+    /* Right Column: Case Study */
+    .case-study {
+      padding: 25px 30px;
+      background: rgba(10, 25, 47, 0.6);
+      border-radius: 12px;
+      border: 1px solid #3A506B;
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      animation: fadeInRight 1s ease-out;
+    }
+
+    .case-study h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #FFC300;
+      margin: 0 0 10px 0;
+      border-bottom: 2px solid #CCA43B;
+      padding-bottom: 10px;
+    }
+
+    .case-section h3 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #FFFFFF;
+      margin: 15px 0 10px 0;
+    }
+
+    .case-section ul {
+      list-style: none;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .case-section ul li {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #B0C4DE;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .case-section ul li::before {
+      content: '•';
+      position: absolute;
+      left: -20px;
+      color: #FFC300;
+      font-weight: bold;
+    }
+
+    /* Bottom Row: Metrics */
+    .metrics-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 20px 0 10px 0; /* Added padding to ensure it's not at the very bottom */
+      height: 90px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: center;
+      width: 23%;
+    }
+
+    .metric-icon {
+      margin-right: 15px;
+    }
+    .metric-icon svg {
+        width: 32px;
+        height: 32px;
+        fill: #FFC300;
+    }
+    
+    .metric-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .metric-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .metric-label {
+      font-size: 15px;
+      color: #B0C4DE;
+    }
+    
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="slide-header">
+      <h1>Sistema de Valores Centrais do GDD</h1>
+    </div>
+
+    <div class="main-content">
+      <div class="core-values">
+        <div class="value-item" style="animation-delay: 0.2s;">
+          <div class="value-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" /></svg>
+          </div>
+          <p>Valor Documental</p>
+        </div>
+        <div class="value-item" style="animation-delay: 0.3s;">
+          <div class="value-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12,5.5A3.5,3.5 0 0,1 15.5,9A3.5,3.5 0 0,1 12,12.5A3.5,3.5 0 0,1 8.5,9A3.5,3.5 0 0,1 12,5.5M5,8C5.56,8 6.08,8.15 6.53,8.42C6.38,9.85 6.8,11.27 7.66,12.38C7.16,13.34 6.16,14 5,14A3,3 0 0,1 2,11A3,3 0 0,1 5,8M19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14C17.84,14 16.84,13.34 16.34,12.38C17.2,11.27 17.62,9.85 17.47,8.42C17.92,8.15 18.44,8 19,8M12,14.5C14.67,14.5 19.42,15.82 20,18V20H4V18C4.58,15.82 9.33,14.5 12,14.5Z" /></svg>
+          </div>
+          <p>Valor Colaborativo</p>
+        </div>
+        <div class="value-item" style="animation-delay: 0.4s;">
+          <div class="value-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M7,2H17L13.5,9H17L10,22V14H7V2Z" /></svg>
+          </div>
+          <p>Valor de Eficiência</p>
+        </div>
+        <div class="value-item" style="animation-delay: 0.5s;">
+          <div class="value-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,11.99H19C18.47,16.11 15.72,19.78 12,20.92V12H5V6.3L12,3.19V11.99Z" /></svg>
+          </div>
+          <p>Valor de Qualidade</p>
+        </div>
+        <div class="value-item" style="animation-delay: 0.6s;">
+          <div class="value-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z" /></svg>
+          </div>
+          <p>Valor de Inovação</p>
+        </div>
+      </div>
+      
+      <div class="case-study">
+        <h2>Caso de Realização de Valor - God of War 4</h2>
+        <div class="case-section">
+          <h3>Inovação e Avanço</h3>
+          <ul>
+            <li>O desafio técnico de "tomada contínua" foi realizado através de planejamento detalhado do GDD</li>
+            <li>O design complexo do Machado de Leviatã garante o equilíbrio entre profundidade e usabilidade</li>
+          </ul>
+        </div>
+        <div class="case-section">
+          <h3>Garantia de Qualidade</h3>
+          <ul>
+            <li>A linha emocional da relação pai-filho percorre todas as decisões de design</li>
+            <li>Mais de 150 desenvolvedores mantiveram a visão unificada durante os 5 anos de desenvolvimento</li>
+          </ul>
+        </div>
+        <div class="case-section">
+          <h3>Melhoria de Eficiência</h3>
+          <ul>
+            <li>Especificações técnicas claras reduziram a depuração repetitiva de adaptação multiplataforma</li>
+            <li>Guias de design detalhados de níveis apoiaram o desenvolvimento paralelo de múltiplos níveis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-bar">
+      <div class="metric-item">
+        <div class="metric-icon">
+          <svg viewBox="0 0 24 24"><path d="M5,16L3,5L8.5,12L12,7L16,16H5M16,18H18V20H16V18M19,15H21V20H19V15M22,12H24V20H22V12Z" /></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">40%</span>
+          <span class="metric-label">Melhoria na Eficiência de Desenvolvimento</span>
+        </div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-icon">
+          <svg viewBox="0 0 24 24"><path d="M16.9,13.3C17.8,14.9 17.3,16.9 15.7,17.8C14.1,18.7 12.1,18.2 11.2,16.6C10.3,15 10.8,13 12.4,12.1C14,11.2 16,11.7 16.9,13.3M12.1,2.5L10.7,5.3L8,6.1L10.1,8.5L9.5,11.5L12.1,10L14.7,11.5L14.1,8.5L16.2,6.1L13.5,5.3L12.1,2.5M21.7,9.5L18.9,8.8L18.1,6L15.7,8.1L12.7,7.5L13.3,10.3L11.2,12.7L13.9,13.4L14.6,16.2L17.1,14.1L20.1,14.7L19.5,11.9L21.7,9.5Z" /></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">60%</span>
+          <span class="metric-label">Redução de Mudanças de Design</span>
+        </div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-icon">
+          <svg viewBox="0 0 24 24"><path d="M16,13C17.66,13 19,11.66 19,10C19,8.34 17.66,7 16,7C14.34,7 13,8.34 13,10C13,11.66 14.34,13 16,13M11,13C12.66,13 14,11.66 14,10C14,8.34 12.66,7 11,7C9.34,7 8,8.34 8,10C8,11.66 9.34,13 11,13M12,15C9.33,15 4,16.33 4,19V21H20V19C20,16.33 14.67,15 12,15Z" /></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">90%+</span>
+          <span class="metric-label">Satisfação da Equipe</span>
+        </div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-icon">
+          <svg viewBox="0 0 24 24"><path d="M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M12,6A3,3 0 0,1 15,9A3,3 0 0,1 12,12A3,3 0 0,1 9,9A3,3 0 0,1 12,6M18,19H6V18C6,16 10,14.9 12,14.9C14,14.9 18,16 18,18V19Z" /></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">94/100</span>
+          <span class="metric-label">Avaliação Final do Produto</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDD结构详解：游戏概述</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Poppins:wght@400;500;700&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #111;
+      font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: radial-gradient(circle, #3a322d 0%, #1e1a18 100%);
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 60px;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .header {
+      width: 100%;
+      text-align: left;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(232, 180, 104, 0.2);
+      margin-bottom: 30px;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #e8b468;
+      margin: 0;
+      animation: fadeInDown 0.8s ease-out;
+    }
+    
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 50px;
+      flex-grow: 1;
+      height: calc(100% - 160px); /* Adjust height to fit footer */
+    }
+
+    .left-panel, .right-panel {
+      display: flex;
+      flex-direction: column;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .left-panel {
+        padding-right: 30px;
+        position: relative;
+    }
+
+    .left-panel::after {
+        content: '';
+        position: absolute;
+        top: 15px;
+        right: 0;
+        bottom: 15px;
+        width: 1px;
+        background: linear-gradient(to bottom, transparent, rgba(232, 180, 104, 0.3), transparent);
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 500;
+      color: #e8b468;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      margin-right: 12px;
+      font-size: 28px;
+    }
+
+    .section ul {
+      list-style: none;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .section ul li {
+      font-size: 17px;
+      color: #c7c7c7;
+      margin-bottom: 8px;
+      line-height: 1.6;
+      position: relative;
+    }
+    
+    .section ul li::before {
+        content: '-';
+        position: absolute;
+        left: -15px;
+        color: #e8b468;
+    }
+
+    .right-panel .example-box {
+      border: 2px solid rgba(232, 180, 104, 0.6);
+      border-radius: 12px;
+      padding: 20px 25px;
+      background-color: rgba(0, 0, 0, 0.2);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .example-box h2 {
+      text-align: center;
+      font-size: 22px;
+      color: #f0f0f0;
+      font-weight: 500;
+      margin: 0 0 20px 0;
+      border-bottom: 1px solid rgba(232, 180, 104, 0.2);
+      padding-bottom: 15px;
+    }
+    
+    .example-section {
+        margin-bottom: 16px;
+    }
+
+    .example-section h3 {
+        font-size: 18px;
+        color: #e8b468;
+        margin: 0 0 8px 0;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+    }
+    
+    .example-section h3 span {
+        margin-right: 10px;
+        font-size: 20px;
+    }
+
+    .example-section p, .example-section ul {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #d0d0d0;
+        margin: 0;
+        padding-left: 0;
+    }
+    
+    .example-section ul {
+        list-style: none;
+    }
+    
+    .example-section ul li {
+        margin-bottom: 5px;
+        position: relative;
+        padding-left: 15px;
+    }
+    
+    .example-section ul li::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: #e8b468;
+    }
+
+    .quote {
+        font-style: italic;
+        color: #e8b468;
+        padding: 5px 15px;
+        border-left: 3px solid #e8b468;
+        background-color: rgba(232, 180, 104, 0.05);
+        border-radius: 0 4px 4px 0;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 15px;
+        font-size: 15px;
+    }
+
+    .features-grid div {
+        display: flex;
+        align-items: center;
+    }
+
+    .features-grid span {
+        margin-right: 8px;
+        font-size: 20px;
+        color: #e8b468;
+    }
+
+    .footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding-top: 20px;
+      margin-top: auto;
+      flex-shrink: 0;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .footer-item {
+      font-size: 15px;
+      color: #b0b0b0;
+      font-weight: 400;
+    }
+    
+    .footer-item span {
+        color: #e8b468;
+        margin-right: 8px;
+        font-weight: bold;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="slide">
+    <header class="header">
+      <h1>GDD结构详解：游戏概述 (Game Overview)</h1>
+    </header>
+
+    <main class="content-grid">
+      <div class="left-panel">
+        <div class="section">
+          <h2 class="section-title"><span>🌍</span>Configuração do Mundo</h2>
+          <ul>
+            <li>Tempo e lugar onde o jogo ocorre</li>
+            <li>Regras básicas e características do mundo</li>
+            <li>Ambiente geral e estilo estético</li>
+          </ul>
+        </div>
+        <div class="section">
+          <h2 class="section-title"><span>👥</span>Estrutura de Personagens</h2>
+          <ul>
+            <li>Background e motivação do protagonista</li>
+            <li>NPCs importantes e antagonistas</li>
+            <li>Rede de relacionamentos dos personagens</li>
+          </ul>
+        </div>
+        <div class="section">
+          <h2 class="section-title"><span>🎯</span>Experiência Central</h2>
+          <ul>
+            <li>Que sentimentos os jogadores terão</li>
+            <li>Tipos principais de atividades do jogo</li>
+            <li>Objetivos emocionais e design de experiência</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="example-box">
+          <h2>Exemplo de Visão Geral do Jogo God of War 4</h2>
+          <div class="example-section">
+            <h3><span>🏔️</span>Mundo</h3>
+            <p>Um mundo pós-apocalíptico da mitologia nórdica, onde o Ragnarök se aproxima, com antigas criaturas mitológicas coexistindo com ruínas.</p>
+          </div>
+          <div class="example-section">
+            <h3><span>👨‍👦</span>Relações Centrais</h3>
+            <ul>
+              <li><strong>Kratos</strong> - Ex-deus da guerra grego, pai buscando paz interior</li>
+              <li><strong>Atreus</strong> - Filho semi-deus curioso e corajoso, ansioso para entender sua identidade</li>
+              <li><strong>Freya</strong> - Aliada complexa com seus próprios segredos</li>
+            </ul>
+          </div>
+          <div class="example-section">
+            <h3><span>💫</span>Experiência Central</h3>
+            <p class="quote">"Uma jornada emocional sobre crescimento, perdão e vínculo pai-filho, expressa através de batalha épica e exploração"</p>
+          </div>
+          <div class="example-section">
+            <h3 style="margin-bottom: 10px;"><span>🎨</span>Características de Design</h3>
+            <div class="features-grid">
+              <div><span>🎬</span>Experiência narrativa cinematográfica</div>
+              <div><span>⚔️</span>Sistema de combate estratégico</div>
+              <div><span>🗺️</span>Exploração de mundo semi-aberto</div>
+              <div><span>🎵</span>Design de áudio imersivo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <footer class="footer">
+      <div class="footer-item"><span>✦</span>Emoção Primeiro - Enfatiza a experiência emocional do jogador</div>
+      <div class="footer-item"><span>✦</span>Concreto e Vivo - Usa detalhes específicos em vez de conceitos abstratos</div>
+      <div class="footer-item"><span>✦</span>Níveis Claros - Desenvolvendo progressivamente do macro ao micro</div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实践指导：不同游戏类型的GDD差异</title>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      background-color: #121212;
+      font-family: 'Helvetica Neue', 'Segoe UI', 'Roboto', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      padding: 40px;
+      color: #e0e0e0;
+      background: #1a1e23;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .header {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #4a90e2;
+      padding-bottom: 15px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      color: #ffffff;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .genre-card {
+      background: #252a31;
+      border-radius: 12px;
+      padding: 15px;
+      box-sizing: border-box;
+      border-left: 5px solid;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .genre-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .genre-card h2 {
+      font-size: 18px;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .genre-card h2 span {
+        margin-right: 8px;
+        font-size: 24px;
+    }
+
+    .genre-card ul {
+      list-style-type: none;
+      padding-left: 5px;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #b0b8c4;
+    }
+    
+    .genre-card ul li {
+        margin-bottom: 6px;
+    }
+
+    .genre-card ul li strong {
+      color: #e0e0e0;
+      font-weight: 500;
+    }
+    
+    .action { border-color: #e74c3c; } .action h2 { color: #e74c3c; }
+    .rpg { border-color: #9b59b6; } .rpg h2 { color: #9b59b6; }
+    .fps { border-color: #2ecc71; } .fps h2 { color: #2ecc71; }
+    .mobile { border-color: #f1c40f; } .mobile h2 { color: #f1c40f; }
+    .strategy { border-color: #3498db; } .strategy h2 { color: #3498db; }
+
+    .bottom-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        width: 100%;
+    }
+    
+    .left-column, .right-column {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .content-box {
+        background: #252a31;
+        border-radius: 12px;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    .content-box h3 {
+        font-size: 18px;
+        color: #4a90e2;
+        margin: 0 0 12px 0;
+        border-bottom: 1px solid #3c4149;
+        padding-bottom: 8px;
+    }
+    
+    .gow-features {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+    }
+    
+    .gow-features div {
+        width: 48%;
+    }
+
+    .gow-features h4 {
+        font-size: 14px;
+        color: #cccccc;
+        margin: 0 0 8px 0;
+    }
+
+    .gow-features ul {
+        list-style: '✨ ';
+        padding-left: 20px;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #b0b8c4;
+    }
+
+    .gow-features .innovation ul {
+        list-style: '🔄 ';
+    }
+    
+    .chart-container .chart-item {
+        margin-bottom: 10px;
+    }
+    
+    .chart-container h4 {
+        font-size: 14px;
+        margin: 0 0 5px 0;
+        color: #cccccc;
+    }
+    
+    .bar-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+    }
+    
+    .bar {
+        height: 18px;
+        background-color: #e74c3c;
+        border-radius: 3px;
+        color: white;
+        text-align: right;
+        padding-right: 5px;
+        line-height: 18px;
+        box-sizing: border-box;
+        white-space: nowrap;
+        transition: width 1s ease-in-out;
+    }
+
+    .bar.rpg-bar { background-color: #9b59b6; }
+    .bar.fps-bar { background-color: #2ecc71; }
+    .bar.strategy-bar { background-color: #3498db; }
+    .bar.mobile-bar { background-color: #f1c40f; }
+    
+    .team-impact ul, .recommendations ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 15px;
+        font-size: 13px;
+        color: #b0b8c4;
+    }
+    
+    .team-impact ul li, .recommendations ul li {
+        display: flex;
+        align-items: center;
+    }
+    
+    .team-impact ul li::before, .recommendations ul li::before {
+        font-size: 18px;
+        margin-right: 8px;
+    }
+
+    .team-impact li:nth-child(1)::before { content: '🎯'; }
+    .team-impact li:nth-child(2)::before { content: '🎨'; }
+    .team-impact li:nth-child(3)::before { content: '⚡'; }
+    .team-impact li:nth-child(4)::before { content: '📱'; }
+
+    .recommendations li:nth-child(1)::before { content: '📍'; }
+    .recommendations li:nth-child(2)::before { content: '📖'; }
+    .recommendations li:nth-child(3)::before { content: '🤝'; }
+    .recommendations li:nth-child(4)::before { content: '📈'; }
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="header">
+      <h1>实践指导：不同游戏类型的GDD差异</h1>
+    </div>
+
+    <div class="main-grid">
+      <div class="genre-card action">
+        <h2><span>🎮</span>动作冒险</h2>
+        <ul>
+          <li><strong>重点章节:</strong> 战斗系统、关卡设计、叙事结构</li>
+          <li><strong>详细程度:</strong> 战斗机制需精确参数设定</li>
+          <li><strong>特殊考虑:</strong> 镜头系统、AI行为、物理交互</li>
+          <li><strong>团队协作:</strong> 动画、程序、关卡设计密切配合</li>
+        </ul>
+      </div>
+      <div class="genre-card rpg">
+        <h2><span>🏰</span>RPG</h2>
+        <ul>
+          <li><strong>核心焦点:</strong> 数值系统、世界观、角色成长</li>
+          <li><strong>复杂系统:</strong> 技能树、装备、任务网络</li>
+          <li><strong>内容规模:</strong> 大量文本、对话、剧情分支</li>
+          <li><strong>长期规划:</strong> DLC内容、平衡性调整预案</li>
+        </ul>
+      </div>
+      <div class="genre-card fps">
+        <h2><span>🔫</span>FPS</h2>
+        <ul>
+          <li><strong>技术重点:</strong> 射击手感、网络同步、反作弊</li>
+          <li><strong>关卡特色:</strong> 地图布局、视线设计、战术点位</li>
+          <li><strong>平衡核心:</strong> 武器数值、地图控制、玩家技能</li>
+          <li><strong>社交系统:</strong> 匹配机制、排名系统、团队功能</li>
+        </ul>
+      </div>
+      <div class="genre-card mobile">
+        <h2><span>📱</span>手机游戏</h2>
+        <ul>
+          <li><strong>商业模式:</strong> 变现设计、用户留存、付费点</li>
+          <li><strong>用户体验:</strong> 触控操作、碎片化游戏时间</li>
+          <li><strong>技术限制:</strong> 电量消耗、网络状况、设备兼容</li>
+          <li><strong>运营策略:</strong> 版本更新、活动设计、社区管理</li>
+        </ul>
+      </div>
+      <div class="genre-card strategy">
+        <h2><span>🎲</span>策略游戏</h2>
+        <ul>
+          <li><strong>系统复杂度:</strong> 经济、科技、外交、军事系统</li>
+          <li><strong>AI设计:</strong> 多层次人工智能决策系统</li>
+          <li><strong>平衡性:</strong> 多种策略路线的可行性</li>
+          <li><strong>学习曲线:</strong> 新手引导与深度策略并存</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="bottom-section">
+      <div class="left-column">
+        <div class="content-box">
+            <h3>《战神4》在动作冒险游戏中的典型性</h3>
+            <div class="gow-features">
+                <div class="standard">
+                    <h4>✨ 标准特征体现</h4>
+                    <ul>
+                        <li><strong>战斗系统详尽:</strong> 利维坦之斧机制精确描述</li>
+                        <li><strong>关卡设计重点:</strong> 九界之湖枢纽式规划</li>
+                        <li><strong>叙事技术创新:</strong> "一镜到底"方案深度阐述</li>
+                        <li><strong>角色互动:</strong> 阿特柔斯协作系统复杂设计</li>
+                    </ul>
+                </div>
+                <div class="innovation">
+                    <h4>🔄 类型融合创新</h4>
+                    <ul>
+                        <li><strong>RPG元素:</strong> 装备升级和技能成长</li>
+                        <li><strong>解谜元素:</strong> 环境交互和机关设计</li>
+                        <li><strong>平台跳跃:</strong> 攀爬和垂直空间探索</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="content-box">
+          <h3>类型选择对团队结构的影响</h3>
+          <div class="team-impact">
+            <ul>
+              <li><strong>动作游戏:</strong> 需强大的动画和物理团队</li>
+              <li><strong>RPG游戏:</strong> 需大量的内容制作团队</li>
+              <li><strong>FPS游戏:</strong> 需专业的网络和优化团队</li>
+              <li><strong>手机游戏:</strong> 需数据分析和运营团队</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="right-column">
+        <div class="content-box chart-container">
+            <h3>不同类型的GDD篇幅对比</h3>
+            <div class="chart-item">
+                <h4>战斗系统</h4>
+                <div class="bar-group"><div class="bar" style="width: 50%;">动作: 30-40页</div></div>
+                <div class="bar-group"><div class="bar rpg-bar" style="width: 40%;">RPG: 20-30页</div></div>
+                <div class="bar-group"><div class="bar fps-bar" style="width: 65%;">FPS: 40-50页</div></div>
+            </div>
+            <div class="chart-item">
+                <h4>叙事设计</h4>
+                <div class="bar-group"><div class="bar rpg-bar" style="width: 90%;">RPG: 50-80页</div></div>
+                <div class="bar-group"><div class="bar" style="width: 40%;">动作: 20-30页</div></div>
+                <div class="bar-group"><div class="bar strategy-bar" style="width: 20%;">策略: 10-15页</div></div>
+            </div>
+            <div class="chart-item">
+                <h4>技术规格</h4>
+                <div class="bar-group"><div class="bar fps-bar" style="width: 50%;">FPS: 30-40页</div></div>
+                <div class="bar-group"><div class="bar mobile-bar" style="width: 75%;">手机: 40-60页</div></div>
+                <div class="bar-group"><div class="bar rpg-bar" style="width: 40%;">RPG: 20-30页</div></div>
+            </div>
+        </div>
+        <div class="content-box">
+            <h3>适配建议</h3>
+            <div class="recommendations">
+                <ul>
+                    <li>明确类型定位</li>
+                    <li>重点章节识别</li>
+                    <li>团队技能匹配</li>
+                    <li>市场研究</li>
+                </ul>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

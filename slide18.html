@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实践指导：常见错误和避免方法</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #0a0e1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background-color: #1a1d2e;
+      box-sizing: border-box;
+      padding: 35px 40px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-size: 34px;
+      color: #FFD700;
+      margin: 0;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+    .content-grid {
+      display: flex;
+      flex-grow: 1;
+      gap: 25px;
+      overflow: hidden;
+    }
+    .column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+    .card {
+      padding: 18px;
+      border-radius: 6px;
+      background-color: rgba(30, 35, 50, 0.8);
+      border-left: 4px solid;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.full-height {
+      flex-grow: 1;
+    }
+    .card-error { border-color: #e53935; }
+    .card-warning { border-color: #f59e0b; }
+    .card-info { border-color: #3b82f6; }
+    
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+    }
+    .card-title-error { color: #ff6b6b; }
+    .card-title-warning { color: #ffd93d; }
+    .card-title-info { color: #6bcbff; }
+
+    .card-title .icon {
+      font-size: 20px;
+      margin-right: 10px;
+    }
+    .section {
+      margin-bottom: 12px;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    .section h4 {
+      font-size: 16px;
+      color: #e0e6f1;
+      margin: 0 0 6px 0;
+      font-weight: 500;
+    }
+    .section ul {
+      list-style: none;
+      padding-left: 15px;
+      margin: 0;
+    }
+    .section li {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #c8d2e3;
+      margin-bottom: 5px;
+      position: relative;
+    }
+    .section li::before {
+      content: '•';
+      color: #8890a0;
+      font-weight: bold;
+      position: absolute;
+      left: -15px;
+      top: 0;
+    }
+    .section li strong {
+      color: #fff;
+      font-weight: 500;
+    }
+    .example {
+      font-size: 13px;
+      font-style: italic;
+      color: #a8b2c0;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .sub-list {
+      padding-left: 18px !important;
+      margin-top: 6px;
+    }
+    .sub-list li::before {
+      content: '';
+      position: absolute;
+      left: -18px;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      background-color: #8890a0;
+      border-radius: 50%;
+    }
+    .success-case {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+    }
+    .success-case h4 {
+      font-size: 16px;
+      color: #6bcbff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .success-case p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #c8d2e3;
+      margin: 0;
+    }
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="header">
+      <h1>实践指导：常见错误和避免方法</h1>
+    </header>
+    <main class="content-grid">
+      <!-- Column 1: 内容与结构错误 -->
+      <div class="column">
+        <div class="card card-error">
+          <h3 class="card-title card-title-error"><span class="icon">❌</span>内容错误</h3>
+          <div class="section">
+            <h4>问题：过于宏大或模糊的描述</h4>
+            <ul>
+              <li><strong>错误示例:</strong> "创造最棒的游戏体验"</li>
+              <li><strong>正确做法:</strong> 具体描述核心机制和目标感受</li>
+              <li class="example">《战神4》示例："通过父子协作战斗机制营造亲密感"</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>问题：技术与创意脱节</h4>
+            <ul>
+              <li><strong>错误示例:</strong> 忽视技术限制的天马行空设计</li>
+              <li><strong>正确做法:</strong> 早期进行技术可行性验证</li>
+              <li><strong>避免方法:</strong> 程序团队早期参与设计讨论</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card card-error">
+          <h3 class="card-title card-title-error"><span class="icon">❌</span>结构错误</h3>
+          <div class="section">
+            <h4>问题：信息层次混乱</h4>
+            <ul>
+              <li><strong>错误示例:</strong> 重要信息埋没在细节中</li>
+              <li><strong>正确做法:</strong> 建立清晰的信息层级</li>
+              <li><strong>解决方案:</strong> 使用标题、子标题、重点标识</li>
+            </ul>
+          </div>
+           <div class="section">
+            <h4>问题：章节间逻辑缺失</h4>
+            <ul>
+              <li><strong>错误示例:</strong> 各章节独立，缺乏关联</li>
+              <li><strong>正确做法:</strong> 确保章节间有逻辑递进关系</li>
+              <li><strong>实施方法:</strong> 制作整体大纲和章节关系图</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: 沟通与项目管理错误 -->
+      <div class="column">
+        <div class="card card-error">
+          <h3 class="card-title card-title-error"><span class="icon">❌</span>沟通错误</h3>
+          <div class="section">
+            <h4>问题：术语不统一</h4>
+            <ul>
+              <li><strong>错误示例:</strong> 同一概念在不同章节用不同词汇</li>
+              <li><strong>正确做法:</strong> 建立统一的术语词典</li>
+              <li><strong>维护方法:</strong> 定期检查和更新术语使用</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>问题：受众定位不明确</h4>
+            <ul>
+              <li><strong>错误示例:</strong> 用技术术语写给非技术人员</li>
+              <li><strong>正确做法:</strong> 明确每个章节的目标读者</li>
+              <li><strong>实施策略:</strong> 为不同受众编写不同详细程度的版本</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card card-warning">
+          <h3 class="card-title card-title-warning"><span class="icon">⚠️</span>项目管理错误</h3>
+          <div class="section">
+            <h4>问题：文档更新滞后</h4>
+            <ul>
+              <li><strong>风险:</strong> 设计变更后文档未及时更新</li>
+              <li><strong>后果:</strong> 团队基于过时信息工作</li>
+              <li><strong>解决方案:</strong> 建立文档更新责任制</li>
+              <li class="example">《战神4》经验：设立专门的文档维护角色</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>问题：版本控制混乱</h4>
+            <ul>
+              <li><strong>风险:</strong> 多个版本并存，信息不一致</li>
+              <li><strong>后果:</strong> 团队成员看到不同版本内容</li>
+              <li><strong>预防措施:</strong> 使用专业的版本控制系统</li>
+              <li><strong>最佳实践:</strong> 明确标注版本号和更新日期</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: 预防策略 -->
+      <div class="column">
+        <div class="card card-info full-height">
+          <h3 class="card-title card-title-info"><span class="icon">🛡️</span>预防策略</h3>
+          <div class="section">
+            <h4>阶段性检查点</h4>
+            <ul class="sub-list">
+              <li><strong>概念阶段</strong> - 核心理念是否清晰？</li>
+              <li><strong>详细设计</strong> - 各系统是否逻辑一致？</li>
+              <li><strong>实现前</strong> - 技术方案是否可行？</li>
+              <li><strong>测试阶段</strong> - 实际效果是否符合预期？</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>团队协作机制</h4>
+            <ul class="sub-list">
+              <li><strong>定期评审</strong> - 每月全员文档审查</li>
+              <li><strong>跨部门验证</strong> - 不同专业背景的审查视角</li>
+              <li><strong>外部反馈</strong> - 邀请行业专家提供意见</li>
+              <li><strong>用户测试</strong> - 基于真实玩家反馈调整</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>质量保证工具</h4>
+            <ul class="sub-list">
+              <li>📋 <strong>检查清单</strong> - 标准化的质量检查项目</li>
+              <li>🔍 <strong>同行评议</strong> - 团队成员互相审查</li>
+              <li>📊 <strong>数据验证</strong> - 用数据支撑设计决策</li>
+              <li>🎯 <strong>原型测试</strong> - 早期验证关键概念</li>
+            </ul>
+          </div>
+          <div class="success-case">
+            <h4>成功案例学习</h4>
+            <p>《战神4》在开发过程中多次重写GDD核心章节，但始终保持"父子旅程"这一核心主题不变，这种"变中有不变"的策略确保了项目方向的正确性。</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

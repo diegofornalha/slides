@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>总结：关键要点回顾</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Noto Sans SC', 'Helvetica Neue', 'Hiragino Sans GB', 'WenQuanYi Micro Hei', 'Microsoft Yahei', sans-serif;
+      background-color: #000;
+    }
+
+    .slide-container {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      background-image: url('./images/god_of_war_father_son.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      color: #f0e6d2;
+      box-sizing: border-box;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(25, 18, 11, 0.7) 0%, rgba(48, 34, 21, 0.9) 100%);
+      z-index: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 30px 50px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes title-fade-in {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes card-fade-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-title {
+      font-size: 48px;
+      font-weight: 700;
+      text-align: center;
+      color: #ffc857;
+      margin: 0 0 20px 0;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+      animation: title-fade-in 0.6s ease-out;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto;
+      gap: 20px;
+      flex-grow: 1;
+      height: calc(100% - 88px);
+    }
+    
+    .content-card {
+      background: rgba(30, 22, 15, 0.65);
+      border: 1px solid rgba(255, 200, 87, 0.3);
+      border-radius: 12px;
+      padding: 15px 20px;
+      box-sizing: border-box;
+      backdrop-filter: blur(5px);
+      overflow-y: auto;
+      animation: card-fade-in 0.6s ease-out forwards;
+    }
+    
+    .content-card::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .content-card::-webkit-scrollbar-thumb {
+      background: rgba(255, 200, 87, 0.5);
+      border-radius: 3px;
+    }
+    
+    .card-col-1-row-1 { animation-delay: 0.2s; opacity: 0; }
+    .card-col-2-row-1 { animation-delay: 0.3s; opacity: 0; }
+    .card-col-1-row-2 { animation-delay: 0.4s; opacity: 0; }
+    .card-col-2-row-2 { animation-delay: 0.5s; opacity: 0; }
+    .footer-summary { grid-column: 1 / -1; animation-delay: 0.6s; opacity: 0; }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffc857;
+      margin: 0 0 10px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid rgba(255, 200, 87, 0.5);
+      display: flex;
+      align-items: center;
+    }
+
+    .card-title span {
+      margin-right: 10px;
+      font-size: 26px;
+    }
+    
+    .section-container {
+      margin-bottom: 12px;
+    }
+    
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e0d4c0;
+      margin: 0 0 8px 0;
+    }
+    
+    ul {
+      list-style-type: none;
+      padding-left: 10px;
+      margin: 0;
+    }
+    
+    li {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 6px;
+      color: #dcd0b9;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    li::before {
+      content: attr(data-bullet);
+      margin-right: 8px;
+      color: #ffc857;
+      font-weight: bold;
+    }
+
+    .footer-summary {
+      padding: 15px 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+    }
+    
+    .footer-item {
+      text-align: center;
+      color: #e0d4c0;
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .footer-item span {
+      font-size: 24px;
+      color: #ffc857;
+    }
+
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="overlay"></div>
+    <div class="content-wrapper">
+      <h1 class="main-title">总结：关键要点回顾</h1>
+      <div class="main-grid">
+        
+        <div class="content-card card-col-1-row-1">
+          <h2 class="card-title"><span>🎯</span>本课程核心收获</h2>
+          <div class="section-container">
+            <h3 class="section-title">GDD的本质理解：</h3>
+            <ul>
+              <li data-bullet="•"><strong>定义明确</strong> - GDD是游戏开发的蓝图和北极星</li>
+              <li data-bullet="•"><strong>作用关键</strong> - 统一愿景、指导开发、提高效率、保证质量</li>
+              <li data-bullet="•"><strong>价值多维</strong> - 文档、协作、效率、质量、创新价值并存</li>
+              <li data-bullet="•"><strong>重要性</strong> - 是项目成功的重要保障</li>
+            </ul>
+          </div>
+          <div class="section-container">
+            <h3 class="section-title">📚 GDD标准结构掌握：</h3>
+            <ul>
+              <li data-bullet="•"><strong>执行摘要</strong> - 项目全貌的一页纸概述</li>
+              <li data-bullet="•"><strong>游戏概述</strong> - 世界观、角色、核心体验设计</li>
+              <li data-bullet="•"><strong>核心玩法</strong> - 战斗、控制、成长系统详述</li>
+              <li data-bullet="•"><strong>叙事设计</strong> - 故事结构、技巧、表现形式</li>
+              <li data-bullet="•"><strong>技术美术</strong> - UI、音频、技术、美术风格规范</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="content-card card-col-2-row-1">
+          <h2 class="card-title"><span>📝</span>实践指导要点</h2>
+          <div class="section-container">
+            <h3 class="section-title">编写最佳实践：</h3>
+            <ul>
+              <li data-bullet="✅">由粗到细的内容组织</li>
+              <li data-bullet="✅">视觉优先的表达方式</li>
+              <li data-bullet="✅">团队协作的针对性考虑</li>
+              <li data-bullet="✅">迭代式的文档管理</li>
+            </ul>
+          </div>
+          <div class="section-container">
+            <h3 class="section-title">常见陷阱避免：</h3>
+            <ul>
+              <li data-bullet="❌">过于宏大模糊的描述</li>
+              <li data-bullet="❌">技术与创意的脱节</li>
+              <li data-bullet="❌">信息层次的混乱</li>
+              <li data-bullet="❌">文档更新的滞后</li>
+            </ul>
+          </div>
+          <div class="section-container">
+             <h3 class="section-title">类型差异认知：</h3>
+            <ul>
+              <li data-bullet="🎮"><strong>动作游戏</strong> - 重点战斗系统和关卡设计</li>
+              <li data-bullet="🎭"><strong>RPG游戏</strong> - 重点数值系统和世界观</li>
+              <li data-bullet="🔫"><strong>FPS游戏</strong> - 重点射击手感和网络同步</li>
+              <li data-bullet="📱"><strong>手机游戏</strong> - 重点商业模式和用户体验</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card card-col-1-row-2">
+          <h2 class="card-title"><span>🌟</span>《战神4》案例精华</h2>
+          <div class="section-container">
+            <h3 class="section-title">设计理念革新：</h3>
+            <ul>
+              <li data-bullet="•"><strong>"愤怒复仇" → "父子旅程"</strong> - 核心主题的成功转型</li>
+              <li data-bullet="•"><strong>一镜到底技术</strong> - 技术创新服务于叙事目标</li>
+              <li data-bullet="•"><strong>机制叙事融合</strong> - 利维坦之斧承载情感意义</li>
+            </ul>
+          </div>
+          <div class="section-container">
+            <h3 class="section-title">实施经验借鉴：</h3>
+            <ul>
+              <li data-bullet="•"><strong>150+团队协作</strong> - 大规模团队的文档管理经验</li>
+              <li data-bullet="•"><strong>5年开发周期</strong> - 长期项目的迭代和版本控制</li>
+              <li data-bullet="•"><strong>跨平台适配</strong> - 技术规格的灵活性和扩展性</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card card-col-2-row-2">
+          <h2 class="card-title"><span>🎓</span>能力提升成果</h2>
+          <div class="section-container">
+            <h3 class="section-title">理论能力：</h3>
+            <ul>
+              <li data-bullet="•">深入理解GDD在游戏开发中的核心地位</li>
+              <li data-bullet="•">掌握各类游戏GDD的结构和内容要求</li>
+              <li data-bullet="•">具备分析优秀GDD案例的批判性思维</li>
+            </ul>
+          </div>
+          <div class="section-container">
+            <h3 class="section-title">实践能力：</h3>
+            <ul>
+              <li data-bullet="•">能够撰写规范的GDD各个章节</li>
+              <li data-bullet="•">具备团队协作和文档管理的意识</li>
+              <li data-bullet="•">掌握针对不同受众的表达方式</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="content-card footer-summary">
+          <h2 class="card-title" style="border-bottom: none; margin-bottom: 0;"><span>💡</span>关键成功因素总结</h2>
+          <div class="footer-content">
+            <div class="footer-item"><span>🎯</span>清晰愿景</div>
+            <div class="footer-item"><span>🎨</span>视觉支撑</div>
+            <div class="footer-item"><span>🤝</span>团队认同</div>
+            <div class="footer-item"><span>🔄</span>持续迭代</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</body>
+</html>

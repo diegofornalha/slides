@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDD结构详解：执行摘要</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      height: 720px;
+      font-family: 'Noto Sans SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    .slide-container {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      background: #0a0f1e radial-gradient(circle at 50% 50%, rgba(26, 35, 64, 0.8) 0%, #0a0f1e 70%);
+      color: #e0e0e0;
+      opacity: 0;
+      animation: fadeInContainer 0.5s forwards;
+    }
+    
+    @keyframes fadeInContainer {
+      to { opacity: 1; }
+    }
+
+    .header {
+      padding: 25px 60px 15px 60px;
+      text-align: center;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFD700;
+      margin: 0;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    }
+
+    .header p {
+      font-size: 16px;
+      color: #b0c4de;
+      margin: 15px auto 0 auto;
+      max-width: 800px;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255, 215, 0, 0.3);
+      padding-top: 15px;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 10px 60px 20px 60px;
+      height: calc(100% - 130px - 70px); /* Total height - header - footer */
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .card {
+      background: rgba(23, 33, 62, 0.5);
+      border: 1px solid rgba(100, 125, 180, 0.25);
+      border-radius: 12px;
+      padding: 18px 22px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInSlideUp 0.7s ease-out forwards;
+    }
+    
+    .column .card:nth-child(1) { animation-delay: 0.3s; }
+    .column .card:nth-child(2) { animation-delay: 0.4s; }
+    .column .card:nth-child(3) { animation-delay: 0.5s; }
+    .column .card:nth-child(4) { animation-delay: 0.6s; }
+    .column-right .card { animation-delay: 0.7s; }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #a7c5ff;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(100, 125, 180, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .card li {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #cdd8e8;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .card li::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+      color: #88a5d6;
+      font-weight: bold;
+    }
+    
+    .example-card {
+        flex-grow: 1;
+    }
+
+    .example-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFD700;
+      text-align: center;
+      margin: 0 0 20px 0;
+    }
+
+    .example-section {
+      margin-bottom: 18px;
+    }
+
+    .example-section h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #a7c5ff;
+      margin: 0 0 8px 0;
+    }
+
+    .example-section p, .example-section li {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #cdd8e8;
+      margin: 0;
+    }
+    
+    .example-section ul {
+      padding-left: 0;
+      list-style-type: none;
+    }
+    
+    .example-section li {
+      padding-left: 20px;
+    }
+    
+    .example-section li::before {
+      content: '✦';
+      color: #FFD700;
+    }
+
+    .footer {
+      height: 70px;
+      box-sizing: border-box;
+      background: rgba(15, 20, 38, 0.7);
+      border-top: 1px solid rgba(255, 215, 0, 0.3);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 60px;
+      flex-shrink: 0;
+      opacity: 0;
+      animation: fadeInSlideUp 0.7s 0.8s ease-out forwards;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      color: #b0c4de;
+      font-weight: 500;
+    }
+    
+    .footer-item span:first-child {
+        font-size: 22px;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="header">
+      <h1>GDD结构详解：执行摘要 (Executive Summary)</h1>
+      <p>整个GDD的浓缩精华，让读者在1-2页内快速掌握游戏全貌，是管理者和投资者的重点关注内容。</p>
+    </header>
+
+    <main class="main-content">
+      <div class="column column-left">
+        <div class="card">
+          <h3 class="card-title"><span>🎮</span>Conceito do Jogo</h3>
+          <ul>
+            <li>Descrição da alta visão (versão pitch de elevador)</li>
+            <li>Visão geral das mecânicas centrais do jogo</li>
+            <li>Destaque dos pontos únicos de inovação</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><span>🎯</span>Posicionamento de Objetivos</h3>
+          <ul>
+            <li>Tipo de jogo e subtipos</li>
+            <li>Perfil do público-alvo</li>
+            <li>Estratégia de plataformas-alvo</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><span>💎</span>Propostas Únicas de Valor (USPs)</h3>
+          <ul>
+            <li>3-5 características centrais diferenciadas</li>
+            <li>Vantagens competitivas comparativas</li>
+            <li>Análise de atratividade de mercado</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><span>💰</span>Modelo de Negócio</h3>
+          <ul>
+            <li>Design de estratégia de receita</li>
+            <li>Estratégia de precificação de mercado</li>
+            <li>Planejamento operacional de longo prazo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="column column-right">
+        <div class="card example-card">
+          <h2>Exemplo de Resumo Executivo de God of War 4</h2>
+          <div class="example-section">
+            <h3>Conceito</h3>
+            <p>"Um deus da guerra buscando redenção, embarcando em uma jornada de crescimento no mundo da mitologia nórdica com seu filho"</p>
+          </div>
+          <div class="example-section">
+            <h3>Objetivo</h3>
+            <p>Experiência narrativa single-player para jogadores adultos, exclusivo da PlayStation</p>
+          </div>
+          <div class="example-section">
+            <h3>USPs</h3>
+            <ul>
+              <li>Experiência imersiva revolucionária de "take único"</li>
+              <li>Mecânicas inovadoras de combate do Machado Leviatã</li>
+              <li>Narrativa emocional profunda entre pai e filho</li>
+              <li>Renovação bem-sucedida de uma IP consolidada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-item"><span>📝</span>Conciso e Poderoso</div>
+      <div class="footer-item"><span>🎨</span>Visual</div>
+      <div class="footer-item"><span>🔥</span>Cativante</div>
+      <div class="footer-item"><span>📊</span>Suportado por Dados</div>
+    </footer>
+  </div>
+</body>
+</html>

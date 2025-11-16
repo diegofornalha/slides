@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papel Central do GDD no Processo de Desenvolvimento de Jogos</title>
+  <style>
+    /* Global Styles */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+    :root {
+      --color-primary: #00aaff;
+      --color-text: #f0f0f0;
+      --color-text-secondary: #b0b0b0;
+      --color-bg: #0a0e1a;
+      --color-bg-panel: rgba(20, 28, 58, 0.85);
+      --color-border: rgba(0, 170, 255, 0.3);
+      --color-stage-1: #3498db; /* Pre-production */
+      --color-stage-2: #e67e22; /* Production */
+      --color-stage-3: #2ecc71; /* Testing */
+      --color-stage-4: #9b59b6; /* Post-launch */
+      --color-case-study: #ffc107;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #000;
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    /* Slide Container */
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background-image: url('./images/game_dev_team.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      color: var(--color-text);
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(10, 14, 26, 0.95), rgba(10, 14, 26, 0.85));
+      z-index: 1;
+    }
+
+    /* Content Layout */
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 30px 40px;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 20px;
+    }
+
+    /* Header */
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--color-primary);
+      text-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+    }
+
+    /* Main Area */
+    .main-area {
+      display: grid;
+      grid-template-columns: 240px 1fr 240px;
+      gap: 25px;
+    }
+
+    /* Flowchart */
+    .flowchart {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    .flowchart::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      width: 80%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-stage-1), var(--color-stage-2), var(--color-stage-3), var(--color-stage-4));
+      transform: translateY(-50%);
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .stage {
+      width: 24%;
+      height: 350px;
+      background-color: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .stage:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      border-color: var(--color-primary);
+    }
+
+    .stage-header {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 18px;
+      font-weight: 500;
+      padding-bottom: 8px;
+    }
+    .stage-1 .stage-header { border-bottom: 2px solid var(--color-stage-1); color: var(--color-stage-1); }
+    .stage-2 .stage-header { border-bottom: 2px solid var(--color-stage-2); color: var(--color-stage-2); }
+    .stage-3 .stage-header { border-bottom: 2px solid var(--color-stage-3); color: var(--color-stage-3); }
+    .stage-4 .stage-header { border-bottom: 2px solid var(--color-stage-4); color: var(--color-stage-4); }
+    
+    .stage-header span {
+      font-size: 24px;
+      margin-right: 8px;
+    }
+
+    .stage ul {
+      list-style-type: none;
+      padding-left: 5px;
+      flex-grow: 1;
+    }
+    .stage li {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+      position: relative;
+      padding-left: 15px;
+    }
+    .stage li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 12px;
+    }
+    .stage-1 li::before { color: var(--color-stage-1); }
+    .stage-2 li::before { color: var(--color-stage-2); }
+    .stage-3 li::before { color: var(--color-stage-3); }
+    .stage-4 li::before { color: var(--color-stage-4); }
+
+    /* Side Panels (Key Values & Case Study) */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 20px;
+      height: 100%;
+    }
+    .side-panel h3 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 15px;
+      color: var(--color-primary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* Key Values */
+    .key-values ul {
+      list-style: none;
+    }
+    .key-values li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      transition: color 0.3s ease;
+    }
+    .key-values li:hover {
+      color: var(--color-text);
+    }
+    .key-values li span {
+      font-size: 20px;
+      margin-right: 12px;
+      color: var(--color-stage-3);
+    }
+
+    /* Case Study */
+    .case-study {
+      border-left: 5px solid var(--color-case-study);
+    }
+    .case-study h3 {
+      color: var(--color-case-study);
+    }
+    .case-study p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+    }
+    .case-study strong {
+      color: var(--color-case-study);
+      font-weight: 500;
+    }
+
+    /* Footer: Collaboration Model */
+    .collaboration-model {
+      background-color: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .team-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .team {
+      background-color: rgba(0, 170, 255, 0.1);
+      border: 1px solid var(--color-border);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .team:hover {
+      background-color: rgba(0, 170, 255, 0.3);
+      color: #fff;
+    }
+
+    .gdd-hub {
+      text-align: center;
+      position: relative;
+      padding: 0 40px;
+    }
+    .gdd-hub-box {
+      font-size: 24px;
+      font-weight: 700;
+      padding: 15px 25px;
+      border: 2px solid var(--color-primary);
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--color-bg), var(--color-bg-panel));
+      color: var(--color-primary);
+      box-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+    }
+    .gdd-hub::before, .gdd-hub::after {
+      content: "↔";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      color: var(--color-text-secondary);
+      opacity: 0.7;
+    }
+    .gdd-hub::before { left: 0; }
+    .gdd-hub::after { right: 0; }
+
+
+@media (max-width: 768px) {
+  body, .slide, .slide-container { width: 100% !important; height: 100vh !important; }
+  * { font-size: 85% !important; }
+  .content, .main-area, .content-grid, .flowchart, .stage, .panel { padding: 15px !important; gap: 15px !important; }
+  h1, .main-title, .header h1 { font-size: 24px !important; }
+  h2, .card-title, .section-title { font-size: 18px !important; }
+  h3 { font-size: 16px !important; }
+  p, li, .text-content { font-size: 13px !important; line-height: 1.5 !important; }
+  .grid, [class*="grid"], [class*="column"] { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 480px) {
+  * { font-size: 75% !important; }
+  .content, .main-area, .content-grid { padding: 10px !important; gap: 10px !important; }
+  h1, .main-title { font-size: 20px !important; }
+  h2, .card-title { font-size: 16px !important; }
+  h3 { font-size: 14px !important; }
+  p, li { font-size: 12px !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="content">
+      <header class="header">
+        <h1>Papel Central do GDD no Processo de Desenvolvimento de Jogos</h1>
+      </header>
+
+      <main class="main-area">
+        <div class="key-values side-panel">
+          <h3>✅ Valores-Chave</h3>
+          <ul>
+            <li><span>✅</span>Fornece orientação "estrela polar" do desenvolvimento</li>
+            <li><span>✅</span>Reduz desvios de compreensão entre departamentos</li>
+            <li><span>✅</span>Acelera integração de novos membros ao projeto</li>
+            <li><span>✅</span>Suporta desenvolvimento de colaboração remota</li>
+          </ul>
+        </div>
+
+        <div class="flowchart">
+          <div class="stage stage-1">
+            <div class="stage-header"><span>🎨</span>Fase de Design Inicial</div>
+            <ul>
+              <li>Validação de conceito e integração criativa</li>
+              <li>Análise de viabilidade técnica</li>
+              <li>Posicionamento de mercado e público-alvo</li>
+              <li>Unificação da visão da equipe</li>
+            </ul>
+          </div>
+          <div class="stage stage-2">
+            <div class="stage-header"><span>⚙️</span>Fase de Produção e Desenvolvimento</div>
+            <ul>
+              <li>Referência central para colaboração entre departamentos</li>
+              <li>Especificações detalhadas para desenvolvimento de funcionalidades</li>
+              <li>Alocação de recursos e gerenciamento de progresso</li>
+              <li>Padrões de controle de qualidade</li>
+            </ul>
+          </div>
+          <div class="stage stage-3">
+            <div class="stage-header"><span>🧪</span>Fase de Teste e Otimização</div>
+            <ul>
+              <li>Comparação entre intenção de design e efeito de implementação</li>
+              <li>Basis para decisões de direção de iteração</li>
+              <li>Base teórica para ajustes de balanceamento</li>
+            </ul>
+          </div>
+          <div class="stage stage-4">
+            <div class="stage-header"><span>📈</span>Fase de Manutenção Pós-Lançamento</div>
+            <ul>
+              <li>Base de design para DLCs e atualizações de conteúdo</li>
+              <li>Resumo de experiência para desenvolvimento de continuações</li>
+              <li>Precipitação de conhecimento da experiência da equipe</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="case-study side-panel">
+          <h3>Exemplo God of War 4</h3>
+          <p>
+            A Santa Monica Studio coordenou mais de <strong>150</strong> desenvolvedores através do GDD, garantindo a combinação perfeita da implementação técnica <strong>"tomada contínua"</strong> com a <strong>narrativa emocional pai-filho</strong>. Cada decisão técnica serviu à filosofia central de design.
+          </p>
+        </div>
+      </main>
+
+      <footer class="collaboration-model">
+        <div class="team-group">
+          <div class="team">Equipe de Programação</div>
+          <div class="team">Equipe de Design</div>
+          <div class="team">Equipe de Teste</div>
+        </div>
+        <div class="gdd-hub">
+          <div class="gdd-hub-box">GDD</div>
+        </div>
+        <div class="team-group">
+          <div class="team">Equipe de Arte</div>
+          <div class="team">Equipe de Áudio</div>
+          <div class="team">Equipe de Operação</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
